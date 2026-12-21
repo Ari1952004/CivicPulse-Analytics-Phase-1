@@ -19,7 +19,17 @@ import duckdb
 import pandas as pd
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
+# --------------------------------------------------
+# PROJECT PATHS
+# --------------------------------------------------
+
+PROJECT_DIR = Path(
+    r"C:\Users\admin\Downloads\python-docker-pipeline-main\shikha-python-docker-pipeline"
+).resolve()
+
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
+
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 DATABASE_DIR = PROJECT_DIR / "database"
 LOG_DIR = PROJECT_DIR / "logs"
@@ -28,6 +38,11 @@ DB_PATH = DATABASE_DIR / "analytics.duckdb"
 RUN_LOG_PATH = LOG_DIR / "run_log.csv"
 
 TABLE_NAME = "monthly_data"
+
+
+# --------------------------------------------------
+# FILE PATTERNS
+# --------------------------------------------------
 
 MONTHLY_CSV_PATTERN = re.compile(
     r"^AEFS_requests_(\d{4})_(\d{2})\.csv$",
@@ -43,6 +58,11 @@ MONTHLY_DOCX_PATTERN = re.compile(
     r"^(\d+)\s*month\b",
     re.IGNORECASE,
 )
+
+
+# --------------------------------------------------
+# COLUMN DEFINITIONS
+# --------------------------------------------------
 
 WORD_NAMESPACE = (
     "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -66,7 +86,6 @@ EXPECTED_COLUMNS = [
     "PRIORITY",
 ]
 
-# Personal information must never enter analytical tables.
 PERSONAL_COLUMNS = [
     "RESIDENT",
     "MOBILE",
@@ -88,13 +107,18 @@ LOG_FIELDS = [
 ]
 
 
+# --------------------------------------------------
+# HELPER FUNCTIONS
+# --------------------------------------------------
+
 def quote_identifier(identifier):
     """Safely quote a DuckDB identifier."""
     return '"' + identifier.replace('"', '""') + '"'
 
 
 def write_run_log(source_file, record_count, status, message=""):
-    """Write a log entry without storing raw personal information."""
+    """Write a log entry without storing personal information."""
+
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
     new_file = not RUN_LOG_PATH.exists()
@@ -126,6 +150,7 @@ def write_run_log(source_file, record_count, status, message=""):
 
 def month_sequence_number(year, month):
     """Return the dataset's 1-12 month number."""
+
     sequence_number = (year - 2025) * 12 + month - 10
 
     return (
@@ -135,8 +160,12 @@ def month_sequence_number(year, month):
     )
 
 
+# --------------------------------------------------
+# READ WORD FILE
+# --------------------------------------------------
+
 def read_monthly_docx(docx_path):
-    """Read a monthly Word table using its fixed 11-column schema."""
+    """Read a monthly Word table."""
 
     with ZipFile(docx_path) as document:
         document_xml = document.read("word/document.xml")
@@ -237,18 +266,22 @@ def read_monthly_docx(docx_path):
     )
 
 
+# --------------------------------------------------
+# PRIVACY MIGRATION
+# --------------------------------------------------
+
 def migrate_existing_table(con):
     """
     Remove personal columns from an existing DuckDB table.
-
-    Existing records are preserved. Only personal columns are removed.
+    Preserve all analytical records.
     """
 
     table_exists = con.execute(
         """
         SELECT COUNT(*)
         FROM information_schema.tables
-        WHERE table_name = ?
+        WHERE table_schema = 'main'
+          AND table_name = ?
         """,
         [TABLE_NAME]
     ).fetchone()[0]
@@ -333,11 +366,14 @@ def migrate_existing_table(con):
         raise
 
 
+# --------------------------------------------------
+# LOAD ONE FILE
+# --------------------------------------------------
+
 def load_one_file(con, source_path, replace_sources=()):
     """
-    Replace previously loaded rows from the same source.
-
-    Personal columns are removed before registering data with DuckDB.
+    Load one monthly file.
+    Remove personal columns before DuckDB registration.
     """
 
     source_name = source_path.name
@@ -369,21 +405,21 @@ def load_one_file(con, source_path, replace_sources=()):
             + ", ".join(missing_columns)
         )
 
-    # Remove personal information before database registration.
+    # Remove personal columns before database registration.
     df = df.drop(
         columns=PERSONAL_COLUMNS,
         errors="ignore"
     )
 
-    # Keep only approved analytical columns.
+    # Keep only analytical columns.
     df = df[ANALYTICAL_COLUMNS].copy()
 
-    # Add source tracking column.
+    # Add source tracking.
     df["source_file"] = source_name
 
     record_count = len(df)
 
-    # Final privacy assertion.
+    # Privacy assertion.
     if any(
         column in df.columns
         for column in PERSONAL_COLUMNS
@@ -468,12 +504,23 @@ def load_one_file(con, source_path, replace_sources=()):
     return record_count
 
 
+# --------------------------------------------------
+# MAIN PIPELINE
+# --------------------------------------------------
+
 def main():
 
-    RAW_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    print("=" * 45)
+    print("12-MONTH CIVICPULSE DATA PIPELINE")
+    print("=" * 45)
+
+    print(f"Project folder: {PROJECT_DIR}")
+    print(f"Raw data folder: {RAW_DIR}")
+
+    if not RAW_DIR.exists():
+        raise FileNotFoundError(
+            f"Raw data folder does not exist: {RAW_DIR}"
+        )
 
     DATABASE_DIR.mkdir(
         parents=True,
@@ -495,12 +542,6 @@ def main():
     csv_candidates.extend(
         path
         for path in PROJECT_DIR.glob("*.csv")
-        if MONTHLY_CSV_PATTERN.match(path.name)
-    )
-
-    csv_candidates.extend(
-        path
-        for path in PROJECT_DIR.parent.glob("*.csv")
         if MONTHLY_CSV_PATTERN.match(path.name)
     )
 
@@ -559,7 +600,6 @@ def main():
         key=lambda path: path.name.casefold()
     )
 
-    # Connect to database.
     con = duckdb.connect(str(DB_PATH))
 
     successes = 0
@@ -568,54 +608,14 @@ def main():
 
     try:
 
-        # Remove personal columns from any older database.
+        # Remove old personal columns.
         migrate_existing_table(con)
 
         if not source_files:
 
-            table_exists = con.execute(
-                """
-                SELECT COUNT(*)
-                FROM information_schema.tables
-                WHERE table_name = ?
-                """,
-                [TABLE_NAME]
-            ).fetchone()[0]
-
-            if table_exists:
-
-                total_records = con.execute(
-                    f"""
-                    SELECT COUNT(*)
-                    FROM {quote_identifier(TABLE_NAME)}
-                    """
-                ).fetchone()[0]
-
-                if total_records:
-
-                    summary = con.execute(
-                        f"""
-                        SELECT source_file, COUNT(*) AS records
-                        FROM {quote_identifier(TABLE_NAME)}
-                        GROUP BY source_file
-                        ORDER BY source_file
-                        """
-                    ).fetchdf()
-
-                    print(
-                        "No monthly input files found. "
-                        f"Existing database contains {total_records:,} "
-                        "records; no rows were changed."
-                    )
-
-                    print(summary.to_string(index=False))
-                    print(f"\nDuckDB database: {DB_PATH}")
-
-                    return 0
-
             print(
                 "No monthly CSV or Word files found in "
-                f"{RAW_DIR}, {PROJECT_DIR}, or {PROJECT_DIR.parent}."
+                f"{RAW_DIR} or {PROJECT_DIR}."
             )
 
             return 1
@@ -625,7 +625,8 @@ def main():
             """
             SELECT COUNT(*)
             FROM information_schema.tables
-            WHERE table_name = ?
+            WHERE table_schema = 'main'
+              AND table_name = ?
             """,
             [TABLE_NAME]
         ).fetchone()[0]
@@ -671,7 +672,7 @@ def main():
                     ).append(source_name)
 
         print(
-            f"Found {len(source_files)} monthly file(s). "
+            f"\nFound {len(source_files)} monthly file(s). "
             "Starting load...\n"
         )
 
@@ -739,7 +740,6 @@ def main():
 
                 failures += 1
 
-                # Do not write raw exception details into logs.
                 safe_message = (
                     f"Load failed ({type(exc).__name__}). "
                     "See console output for details."
@@ -763,7 +763,8 @@ def main():
             """
             SELECT COUNT(*)
             FROM information_schema.tables
-            WHERE table_name = ?
+            WHERE table_schema = 'main'
+              AND table_name = ?
             """,
             [TABLE_NAME]
         ).fetchone()[0]
@@ -781,7 +782,7 @@ def main():
 
             print(summary.to_string(index=False))
 
-            # Final database privacy verification.
+            # Final privacy verification.
             final_columns = [
                 row[1]
                 for row in con.execute(
