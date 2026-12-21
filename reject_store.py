@@ -11,6 +11,20 @@ REASON_DESCRIPTIONS = {
     "COMPLETED_BEFORE_RAISED": "Completion time earlier than raised"
 }
 
+PERSONAL_COLUMNS = {
+    "RESIDENT",
+    "MOBILE",
+    "FLAT"
+}
+
+
+def remove_personal_data(record):
+    return {
+        key: value
+        for key, value in record.items()
+        if str(key).strip().upper() not in PERSONAL_COLUMNS
+    }
+
 
 def process_record(
     con,
@@ -19,19 +33,15 @@ def process_record(
     source_row_number,
     raw_id=None
 ):
-    """
-    Validate a record and insert rejected records into DuckDB.
-    Returns the rejection reason code, or None if accepted.
-    """
-
     reason_code = validate_record(record)
 
     if reason_code is None:
         return None
 
     reason_description = REASON_DESCRIPTIONS[reason_code]
-
     req_no = str(record.get("REQ_NO") or "").strip() or None
+
+    safe_record = remove_personal_data(record)
 
     con.execute(
         """
@@ -53,7 +63,7 @@ def process_record(
             source_row_number,
             reason_code,
             reason_description,
-            json.dumps(record)
+            json.dumps(safe_record)
         ]
     )
 

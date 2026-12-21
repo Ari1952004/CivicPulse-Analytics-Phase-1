@@ -2,17 +2,24 @@
 # Python cache files
 __pycache__/
 *.pyc
+*.pyo
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
+venv313/
+**/venv313/
 
-# Environment variables
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+**/secrets.toml
 
 # IDE settings
 .vscode/
+.idea/
 
 # Operating system files
 .DS_Store
@@ -24,12 +31,22 @@ Thumbs.db
 
 # Pytest cache
 .pytest_cache/
-# Local source data
+
+# Raw source data - never upload
+/data/raw/
+**/data/raw/
+
+# Old local source data
 /Loaded 12 moths of data/data/
 
+# Generated logs
+/logs/
+/Loaded 12 moths of data/logs/
+
 # Local backup files
+load_data_backup.py
 /Loaded 12 moths of data/load_data_backup_before_rejects.py
 /reject_validator_backup.py
 
-# Generated run logs
-/Loaded 12 moths of data/logs/
+# Dashboard local environment and generated files
+/Aravali-CivicPulse-Dashboard/venv313/
