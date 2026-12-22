@@ -1,5 +1,6 @@
 
 import streamlit as st
+import os
 import duckdb
 import pandas as pd
 import plotly.express as px
@@ -671,12 +672,22 @@ footer {
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DB_PATH = (
-    PROJECT_ROOT
-    / "Loaded 12 moths of data"
-    / "database"
-    / "analytics.duckdb"
-)
+try:
+    DEMO_MODE = str(
+        st.secrets.get("DEMO_MODE", "false")
+    ).lower() == "true"
+except Exception:
+    DEMO_MODE = False
+
+if DEMO_MODE:
+    DB_PATH = PROJECT_ROOT / "data" / "analytics_demo.duckdb"
+else:
+    DB_PATH = (
+        PROJECT_ROOT
+        / "Loaded 12 moths of data"
+        / "database"
+        / "analytics.duckdb"
+    )
 
 @st.cache_resource
 def get_connection():

@@ -35,5 +35,6 @@ Thumbs.db
 /Loaded 12 moths of data/logs/
 
 # Local monthly source data
-/data/
+/data/*
+!/data/analytics_demo.duckdb
 powerbi_export/
