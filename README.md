@@ -1,8 +1,6 @@
-
 # Python Docker Pipeline
 
-A simple Python pipeline project using Python 3.15+
-with a virtual environment and Docker support.
+A simple Python pipeline project using Python 3.15+ with a virtual environment and Docker support.
 
 ## Features
 
@@ -20,6 +18,7 @@ with a virtual environment and Docker support.
 
 ## Project Structure
 
+```text
 python-docker-pipeline/
 │
 ├── pipeline.py
@@ -28,71 +27,100 @@ python-docker-pipeline/
 ├── README.md
 ├── run.bat
 └── .gitignore
+```
 
 ## Setup Instructions
 
 Clone the repository:
 
-    git clone https://github.com/Ari1952004/python-docker-pipeline.git
+```bash
+git clone https://github.com/Ari1952004/python-docker-pipeline.git
+```
 
 Navigate into the project:
 
-    cd python-docker-pipeline
+```bash
+cd python-docker-pipeline
+```
 
 Create a virtual environment:
 
-    python -m venv .venv
+```bash
+python -m venv .venv
+```
 
 Activate the environment:
 
-    .\.venv\Scripts\Activate.ps1
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
 Install dependencies:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 ## Run the Pipeline
 
-    python pipeline.py
+```bash
+python pipeline.py
+```
 
 Or execute:
 
-    .\run.bat
+```powershell
+.\run.bat
+```
 
 ## Docker Execution
 
 Build the Docker image:
 
-    docker build -t python-docker-pipeline .
+```bash
+docker build -t python-docker-pipeline .
+```
 
 Run the container:
 
-    docker run --rm python-docker-pipeline
+```bash
+docker run --rm python-docker-pipeline
+```
 
 ## Expected Output
 
+```text
 Pipeline execution started...
 
 Pipeline execution completed successfully!
+```
 
 ## Team Responsibilities
-## The project responsibilities have been distributed among the following team members:
 
-Nitin Pawar: Data Loader and Data Checks
+The project responsibilities have been distributed among the following team members:
 
-Ariharapandi M: Dashboard Development
-
-Shikha Gupta: Data Warehouse and Measures
-
-Rashmi: Report Generation
+- **Nitin Pawar:** Data Loader and Data Checks
+- **Ariharapandi M:** Dashboard Development
+- **Shikha Gupta:** Data Warehouse and Measures
+- **Rashmi:** Report Generation
 
 All team members have agreed upon their respective responsibilities.
 
-## Streamlit Service Analytics Dashboard
+---
 
-An interactive dashboard developed for the Aravali Estates | CivicPulse Service Analytics project.
+# Streamlit Service Analytics Dashboard
 
-### Dashboard Features
+An interactive dashboard developed for the **Aravali Estates | CivicPulse Service Analytics** project.
+
+## Live Dashboard
+
+**Access the deployed dashboard here:**
+
+[Open CivicPulse Analytics Dashboard](https://python-docker-pipeline-oz8b7mptdkiftrpk9xam26.streamlit.app/)
+
+The dashboard is deployed using Streamlit Community Cloud.
+
+## Dashboard Features
 
 The dashboard contains 12 analytical pages:
 
@@ -109,7 +137,7 @@ The dashboard contains 12 analytical pages:
 11. Breach Explorer
 12. Data Quality & Reconciliation
 
-### Technologies Used
+## Technologies Used
 
 - Python
 - Streamlit
@@ -117,29 +145,36 @@ The dashboard contains 12 analytical pages:
 - DuckDB
 - Plotly
 
-### Run the Streamlit Dashboard
+## Run the Streamlit Dashboard Locally
 
 From the project root directory, activate the virtual environment:
 
-    .\.venv\Scripts\Activate.ps1
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
 Install the required dependencies:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 Launch the dashboard:
 
-    python -m streamlit run .\streamlit_app\app.py
+```bash
+python -m streamlit run .\streamlit_app\app.py
+```
 
 Open the dashboard in your browser:
 
-    http://localhost:8501
+```text
+http://localhost:8501
+```
 
-### Database Location
+## Database Information
 
-The dashboard reads the analytics database from:
+- **Local execution:** Uses the original analytics database stored locally.
+- **Cloud deployment:** Uses a separate synthetic demonstration database.
+- The cloud deployment does not expose actual client or resident records.
 
-    Loaded 12 moths of data/database/analytics.duckdb
-
-Ensure the database is available locally before launching the dashboard.
-
+The synthetic database contains demonstration records and is intended for showcasing dashboard functionality. Its metrics do not represent actual client performance.
