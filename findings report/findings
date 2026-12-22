@@ -1,0 +1,102 @@
+# Civic Pulse | Findings Report
+
+**Client:** Aravali Estates Facility Services Private Limited  
+**Reporting period:** November 2025 to October 2026  
+**Source:** Civic Pulse Phase 1 - Project report 2.docx, monthly loading output and Streamlit dashboard screenshots.
+
+## 1. Answer to the Client's Question
+
+Service-request demand rose sharply in July and August 2026, while pending work and data-quality issues require management attention. Across twelve monthly files, **31,722 records** were processed, **31,426 accepted** and **296 rejected**. The accepted-record dashboard reports **3,760 pending requests**, whereas the Executive Summary shows a different population of **21,888 requests**. These dashboard views must not be combined without checking their filters. Official SLA compliance and financial penalties cannot yet be established because approved contractual rules have not been confirmed.
+
+## 2. Scope, Sources and Definitions
+
+- Monthly ingestion series: twelve source-file counts totalling **31,722** records.
+- Data-quality reconciliation: **31,426 accepted + 296 rejected = 31,722 processed**.
+- Accepted-record operational views cover **31,426** requests; the Executive Summary and Volume & Backlog views show **21,888**. They have different scopes.
+- Every chart below names its source view. Stored query identifiers or dashboard exports should be attached before final submission.
+
+## 3. Key Findings and Evidence
+
+### 3.1 Demand and workload
+
+The monthly load series peaks in **August 2026 (4,006 records)**, followed by **July 2026 (3,904)**. **March 2026 (2,112)** is the lowest month. July and August together account for **7,910** processed records. These are source-file counts, not filtered Executive Summary request totals.
+
+**Chart 1:** Monthly processed-record volume, November 2025 to October 2026.
+
+![Chart 1: monthly volume](images/chart_1_monthly_volume.png)
+
+**Source:** Project report, Trend Observation and monthly loading output.
+
+**Chart 2:** Month-on-month percentage change in processed-record volume.
+
+![Chart 2: monthly variation](images/chart_2_monthly_variation.png)
+
+**Source:** Project report, Volatility Exploration and monthly loading counts.
+
+### 3.2 Completion and backlog
+
+The **Contract Compliance** dashboard shows **31,426 requests**, **27,666 completed** and **3,760 pending**, corresponding to **88.0% completed**. Separately, **Volume & Backlog** shows **21,888 total**, **19,285 completed**, **2,603 pending** and an **11.9% backlog rate**. These numbers refer to different populations.
+
+**Chart 3:** Completed versus pending, accepted-record operational view.
+
+![Chart 3: completion backlog](images/chart_3_completion_backlog.png)
+
+**Source:** Streamlit Contract Compliance, Contract Performance Overview (Figure 9).
+
+**Chart 4:** Top sites by pending requests.
+
+![Chart 4: site pending](images/chart_4_site_pending.png)
+
+**Source:** Streamlit What Drives Exposure, Site-wise Operational Exposure (Figure 52); Green Meadows 301, Manesar Hills 288 and Cedar Crest 277 pending in that view.
+
+### 3.3 Categories and priority
+
+In What Drives Exposure, **Plumbing (5,240)** and **Electrical (4,834)** are the highest-volume categories shown. The P1 Emergency Request view reports **4,476 P1 requests**, including **543 pending**. P1 is a provisional emergency indicator, not an approved contractual definition.
+
+**Chart 5:** Top request categories by volume.
+
+![Chart 5: category volume](images/chart_5_category_volume.png)
+
+**Source:** Streamlit What Drives Exposure, Category-wise Request Volume (Figure 49).
+
+### 3.4 Data quality and reconciliation
+
+The Data Quality & Reconciliation dashboard reports **296 rejected records**, all shown under `COMPLETED_BEFORE_RAISED`; **320 exact duplicate rows**; and missing values in `COMPLETED_ON` (**3,760**), `SITE` (**1,276**) and `PRIORITY` (**1,895**). A missing completion date can be expected for unresolved work, so missingness alone is not proof of an error.
+
+**Chart 6:** Accepted versus rejected records, with rejection reason.
+
+![Chart 6: data quality](images/chart_6_data_quality.png)
+
+**Source:** Streamlit Data Quality & Reconciliation (Figures 20–21).
+
+## 4. Interpretation and Limitations
+
+- Source-file totals, accepted-record metrics and filtered dashboard metrics have different definitions.
+- Pending requests, aged requests and completion rates do **not** establish SLA breaches or contractual penalty exposure.
+- Client-approved SLA targets, priority mappings, penalty conditions and cap rules are not verified in the supplied report.
+- No forecast model was fitted or evaluated; the observed monthly trend is not a forecast.
+
+## 5. Recommendations
+
+1. **Reconcile dashboard scopes:** document each KPI's SQL query, filters, date field, status rules and accepted/rejected record treatment before publication.
+2. **Prioritise backlog review:** investigate pending work by site, category and age, starting with the highest-backlog sites in the accepted-record view.
+3. **Strengthen data governance and SLA readiness:** investigate rejected dates, duplicates and missing site/priority fields; obtain approved SLA and penalty rules before reporting compliance or exposure.
+
+## 6. Conclusion
+
+The strongest verified finding is a July–August rise in processed request volumes, alongside a material pending workload in the accepted-record dashboard. Reconciled KPI definitions and confirmed contract rules are needed before these observations can support formal SLA or penalty conclusions.
+
+## 7. Evidence Register and Chart Limit
+
+| Evidence ID | Metric or chart | Traceable source |
+|---|---|---|
+| E01 | Monthly records; Charts 1–2 | Project report, monthly loading counts / Trend Observation / Volatility Exploration |
+| E02 | Accepted, completed and pending; Chart 3 | Streamlit Contract Performance Overview, Figure 9 |
+| E03 | Site backlog; Chart 4 | Streamlit Site-wise Operational Exposure, Figure 52 |
+| E04 | Category volumes; Chart 5 | Streamlit Category-wise Request Volume, Figure 49 |
+| E05 | Reconciliation and rejected records; Chart 6 | Streamlit Data Quality & Reconciliation, Figures 20–21 |
+| E06 | Executive Summary filtered population | Streamlit Executive Summary, Figure 1; Volume & Backlog, Figure 40 |
+| E07 | P1 indicator | Streamlit Emergency Request Overview, Figure 12 |
+| E08 | Missing fields and duplicates | Streamlit Data Quality, Figures 22–25 |
+
+**Submission check:** Six chart slots maximum; three recommendations maximum. Attach the saved query/export for each evidence ID before final sign-off.
