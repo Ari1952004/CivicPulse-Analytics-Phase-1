@@ -1,4 +1,4 @@
-# Python Docker Pipeline
+# Civic Pulse Analytics Phase 1
 
 A simple Python pipeline project using Python 3.15+ with a virtual environment and Docker support.
 
