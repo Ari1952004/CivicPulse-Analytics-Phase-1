@@ -1,14 +1,16 @@
-# Civic Pulse Analytics Phase 1
 
-A simple Python pipeline project using Python 3.15+ with a virtual environment and Docker support.
+# CivicPulse Analytics Phase 1
+
+
+A Python-based service analytics project with a virtual environment and Docker support, developed for the Aravali Estates CivicPulse Service Analytics project.
 
 ## Features
 
-- Python 3.15+ environment
+- Python environment
 - Virtual environment support
 - Dockerfile configuration
 - One-command pipeline execution
-- Simple pipeline execution stub
+- Interactive Streamlit analytics dashboard
 
 ## Prerequisites
 
@@ -19,13 +21,14 @@ A simple Python pipeline project using Python 3.15+ with a virtual environment a
 ## Project Structure
 
 ```text
-python-docker-pipeline/
+CivicPulse-Analytics-Phase-1/
 │
 ├── pipeline.py
 ├── requirements.txt
 ├── Dockerfile
 ├── README.md
 ├── run.bat
+├── streamlit_app/
 └── .gitignore
 ```
 
@@ -34,13 +37,13 @@ python-docker-pipeline/
 Clone the repository:
 
 ```bash
-git clone https://github.com/Ari1952004/python-docker-pipeline.git
+git clone https://github.com/Ari1952004/CivicPulse-Analytics-Phase-1.git
 ```
 
 Navigate into the project:
 
 ```bash
-cd python-docker-pipeline
+cd CivicPulse-Analytics-Phase-1
 ```
 
 Create a virtual environment:
@@ -78,13 +81,13 @@ Or execute:
 Build the Docker image:
 
 ```bash
-docker build -t python-docker-pipeline .
+docker build -t civicpulse-analytics-phase-1 .
 ```
 
 Run the container:
 
 ```bash
-docker run --rm python-docker-pipeline
+docker run --rm civicpulse-analytics-phase-1
 ```
 
 ## Expected Output
@@ -116,7 +119,7 @@ An interactive dashboard developed for the **Aravali Estates | CivicPulse Servic
 
 **Access the deployed dashboard here:**
 
-[Open CivicPulse Analytics Dashboard](https://python-docker-pipeline-oz8b7mptdkiftrpk9xam26.streamlit.app/)
+[Open CivicPulse Analytics Dashboard](https://civicpulse-analytics-phase-1.streamlit.app/)
 
 The dashboard is deployed using Streamlit Community Cloud.
 
