@@ -6,5 +6,11 @@
 -- Normalize missing and empty category values to Unknown.
 
 SELECT
-    COUNT(DISTINCT COALESCE(NULLIF(TRIM(CATEGORY), ''), 'Unknown')) AS categories
+    COUNT(DISTINCT COALESCE(NULLIF(TRIM(CATEGORY), ''), 'Unknown')) AS categories,
+    COUNT(
+        CASE
+            WHEN CATEGORY IS NULL OR TRIM(CATEGORY) = ''
+            THEN 1
+        END
+    ) AS missing_category_count
 FROM monthly_data;
