@@ -9,6 +9,17 @@ rows = 1200
 start = pd.Timestamp("2025-11-01")
 end = pd.Timestamp("2026-10-31")
 
+# Check the values before creating the demo data
+if rows <= 0:
+    raise ValueError("Please enter a valid number of rows.")
+
+if start >= end:
+    raise ValueError("End date should be after the start date.")
+
+print("Creating demo data...")
+print("Total rows:", rows)
+print("Date range:", start.date(), "to", end.date())
+
 raised_dates = pd.to_datetime(
     rng.integers(start.value // 10**9, end.value // 10**9, rows),
     unit="s"
