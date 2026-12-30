@@ -344,7 +344,7 @@ def main():
         table_exists = con.execute(
             "SELECT COUNT(*) FROM information_schema.tables WHERE table_name = ?",
             [TABLE_NAME],
-        ).fetchone()[0]
+        ).fetchall()[0][0]
         if table_exists:
             existing_sources = con.execute(
                 f"SELECT DISTINCT source_file FROM {quote_identifier(TABLE_NAME)}"
