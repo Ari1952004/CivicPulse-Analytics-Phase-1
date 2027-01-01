@@ -98,7 +98,7 @@ Pipeline execution started...
 Pipeline execution completed successfully!
 ```
 
-## Team Responsibilities
+## Team Responsibilities - Phase 1
 
 The project responsibilities have been distributed among the following team members:
 
@@ -107,6 +107,19 @@ The project responsibilities have been distributed among the following team memb
 - **Shikha Gupta:** Data Warehouse and Measures
 - **Rashmi:** Report Generation
 
+All team members have agreed upon their respective responsibilities.
+
+---
+
+## Team Responsibilities - Phase 2
+
+The project responsibilities have been distributed among the following team members:
+
+- **Shikha Gupta:** Baseline and Backtest Harness
+- **Rashmi:** Models, Features
+- **Nitin Pawar:** Leakage Test, Release
+- **Ariharapandi M:** Service Card, Change request
+  
 All team members have agreed upon their respective responsibilities.
 
 ---
